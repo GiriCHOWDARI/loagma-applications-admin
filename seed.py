@@ -116,7 +116,7 @@ def run():
         return application
 
     add_application(
-        "Ananya Rao", "ananya.rao@example.com", "+91 90001 11111", founding_eng,
+        "Ananya Rao", "ananya.rao@example.com", "+91-00000-00001", founding_eng,
         "Technical Interview", 9,
         cover_letter="I've shipped two production FastAPI services solo and would love to bring that to Loagma's early team.",
         resume_body="Ananya Rao — Backend engineer, 3y experience, FastAPI/Postgres/Docker.",
@@ -125,7 +125,7 @@ def run():
         history_moves=[("Reviewing", 8), ("Take-Home", 6), ("Technical Interview", 2)],
     )
     add_application(
-        "Devika Shenoy", "devika.shenoy@example.com", "+91 90002 22222", founding_eng,
+        "Devika Shenoy", "devika.shenoy@example.com", "+91-00000-00002", founding_eng,
         "Take-Home", 5,
         cover_letter="Full-stack dev, ex-startup, comfortable owning ambiguous problems end to end.",
         resume_body="Devika Shenoy — Full-stack, React + Django, 2y.",
@@ -133,20 +133,20 @@ def run():
         history_moves=[("Reviewing", 4), ("Take-Home", 2)],
     )
     add_application(
-        "Rohit Malhotra", "rohit.malhotra@example.com", "+91 90003 33333", founding_eng,
+        "Rohit Malhotra", "rohit.malhotra@example.com", "+91-00000-00003", founding_eng,
         "Rejected", 12,
         resume_body="Rohit Malhotra — Mobile dev, Flutter, 1y.",
         history_moves=[("Reviewing", 10), ("Rejected", 9)],
         note="Good mobile background but role needs backend-heavy ownership right now.",
     )
     add_application(
-        "Priya Nambiar", "priya.nambiar@example.com", "+91 90004 44444", founding_eng,
+        "Priya Nambiar", "priya.nambiar@example.com", "+91-00000-00004", founding_eng,
         "Applied", 1,
         cover_letter="Recent grad, built a small SaaS side project in Go, excited about founding-team roles.",
         resume_body="Priya Nambiar — CS grad 2026, Go + Python.",
     )
     add_application(
-        "Karan Verma", "karan.verma@example.com", "+91 90005 55555", founding_eng,
+        "Karan Verma", "karan.verma@example.com", "+91-00000-00005", founding_eng,
         "Hired", 30,
         resume_body="Karan Verma — Senior backend engineer, 6y, ex-fintech.",
         tag_names=("strong-fit",),
@@ -155,7 +155,7 @@ def run():
     )
 
     add_application(
-        "Meera Iyer", "meera.iyer@example.com", "+91 90006 66666", account_exec,
+        "Meera Iyer", "meera.iyer@example.com", "+91-00000-00006", account_exec,
         "Final Interview", 7,
         cover_letter="4 years closing SMB SaaS deals, consistently 120%+ of quota.",
         resume_body="Meera Iyer — AE, SMB SaaS, 4y, 120% quota avg.",
@@ -163,13 +163,13 @@ def run():
         history_moves=[("Reviewing", 6), ("Phone Screen", 4), ("Final Interview", 1)],
     )
     add_application(
-        "Arjun Khanna", "arjun.khanna@example.com", "+91 90007 77777", account_exec,
+        "Arjun Khanna", "arjun.khanna@example.com", "+91-00000-00007", account_exec,
         "Phone Screen", 3,
         resume_body="Arjun Khanna — BDR to AE transition, 2y.",
         history_moves=[("Reviewing", 2), ("Phone Screen", 1)],
     )
     add_application(
-        "Sana Qureshi", "sana.qureshi@example.com", "+91 90008 88888", account_exec,
+        "Sana Qureshi", "sana.qureshi@example.com", "+91-00000-00008", account_exec,
         "Reviewing", 2,
         cover_letter="Looking to move from agency sales into B2B SaaS.",
         resume_body="Sana Qureshi — Agency sales, 3y, moving to SaaS.",
@@ -177,7 +177,7 @@ def run():
         history_moves=[("Reviewing", 1)],
     )
     add_application(
-        "Nikhil Das", "nikhil.das@example.com", "+91 90009 99999", account_exec,
+        "Nikhil Das", "nikhil.das@example.com", "+91-00000-00009", account_exec,
         "Rejected", 15,
         resume_body="Nikhil Das — Entry-level sales, 6mo.",
         history_moves=[("Reviewing", 13), ("Rejected", 12)],
