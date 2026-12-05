@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}{{ application.applicant.name }}{% endblock %}
+{% block content %}
+
+<a class="back" href="/">&larr; All applications</a>
+
+<div class="detail-grid">
+  <section class="card">
+    <h1>{{ application.applicant.name }}</h1>
+    <p class="muted">{{ application.applicant.email }} · {{ application.applicant.phone }}</p>
+    <p><strong>{{ application.job.title }}</strong> <span class="muted">({{ application.job.track }} track)</span></p>
+    <p class="muted">Applied {{ application.applied_at.strftime("%d %b %Y, %H:%M") }}</p>
+    <p><a href="/resume/{{ application.id }}">Download résumé ({{ application.resume_filename }})</a></p>
+
+    {% if application.cover_letter %}
+      <h3>Cover letter</h3>
+      <p class="cover-letter">{{ application.cover_letter }}</p>
+    {% endif %}
+
+    {% if application.applicant.applications|length > 1 %}
+      <h3>Other applications by this person</h3>
+      <ul>
+        {% for other in application.applicant.applications %}
+          {% if other.id != application.id %}
+          <li><a href="/applications/{{ other.id }}">{{ other.job.title }}</a> — {{ other.current_stage.name }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Stage</h2>
+    <p>Currently: <span class="stage-pill stage-{{ application.current_stage.name|lower|replace(' ', '-') }}">{{ application.current_stage.name }}</span></p>
+    <form method="post" action="/applications/{{ application.id }}/stage" class="inline-form">
+      <select name="to_stage_id">
+        {% for stage in track_stages %}
+          <option value="{{ stage.id }}" {% if stage.id == application.current_stage_id %}selected{% endif %}>{{ stage.name }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit">Move</button>
+    </form>
+
+    <h3>History</h3>
+    <ul class="history">
+      <li><span class="muted">{{ application.applied_at.strftime("%d %b, %H:%M") }}</span> — Applied</li>
+      {% for h in application.history %}
+        <li>
+          <span class="muted">{{ h.changed_at.strftime("%d %b, %H:%M") }}</span> —
+          {% if h.from_stage %}{{ h.from_stage.name }} &rarr; {% endif %}{{ h.to_stage.name }}
+          <span class="muted">({{ h.changed_by }})</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Tags</h2>
+    <div class="tag-list">
+      {% for t in application.tags %}
+        <span class="tag-pill" style="background:{{ t.color }}22;border-color:{{ t.color }}">
+          {{ t.name }}
+          <form method="post" action="/applications/{{ application.id }}/tags/{{ t.id }}/remove" class="inline">
+            <button type="submit" class="x">&times;</button>
+          </form>
+        </span>
+      {% endfor %}
+    </div>
+    <form method="post" action="/applications/{{ application.id }}/tags" class="inline-form">
+      <input type="text" name="tag_name" placeholder="Add a tag…" list="all-tags">
+      <datalist id="all-tags">
+        {% for t in all_tags %}<option value="{{ t.name }}">{% endfor %}
+      </datalist>
+      <button type="submit">Add</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Internal notes</h2>
+    <form method="post" action="/applications/{{ application.id }}/notes">
+      <textarea name="body" rows="3" placeholder="Leave a note for the team…"></textarea>
+      <button type="submit">Add note</button>
+    </form>
+    <ul class="notes">
+      {% for n in application.notes %}
+        <li>
+          <p>{{ n.body }}</p>
+          <span class="muted">{{ n.author }} · {{ n.created_at.strftime("%d %b %Y, %H:%M") }}</span>
+        </li>
+      {% else %}
+        <li class="empty">No notes yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+{% endblock %}

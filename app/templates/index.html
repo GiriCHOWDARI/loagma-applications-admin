@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}All applications{% endblock %}
+{% block content %}
+
+<form class="filters" method="get" action="/">
+  <input type="text" name="q" placeholder="Search name or email…" value="{{ filters.q }}">
+
+  <select name="job_id" onchange="this.form.submit()">
+    <option value="">All jobs</option>
+    {% for job in jobs %}
+      <option value="{{ job.id }}" {% if filters.job_id == job.id %}selected{% endif %}>{{ job.title }}</option>
+    {% endfor %}
+  </select>
+
+  <select name="stage_id" onchange="this.form.submit()">
+    <option value="">All stages</option>
+    {% for stage in stages %}
+      <option value="{{ stage.id }}" {% if filters.stage_id == stage.id %}selected{% endif %}>{{ stage.track }} · {{ stage.name }}</option>
+    {% endfor %}
+  </select>
+
+  <select name="tag_id" onchange="this.form.submit()">
+    <option value="">All tags</option>
+    {% for tag in tags %}
+      <option value="{{ tag.id }}" {% if filters.tag_id == tag.id %}selected{% endif %}>{{ tag.name }}</option>
+    {% endfor %}
+  </select>
+
+  <button type="submit">Filter</button>
+  {% if filters.job_id or filters.stage_id or filters.tag_id or filters.q %}
+    <a class="clear" href="/">Clear</a>
+  {% endif %}
+</form>
+
+<p class="count">{{ applications|length }} application{{ "s" if applications|length != 1 else "" }}</p>
+
+<table class="apps-table">
+  <thead>
+    <tr>
+      <th>Applicant</th>
+      <th>Job</th>
+      <th>Stage</th>
+      <th>Tags</th>
+      <th>Applied</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in applications %}
+    <tr onclick="window.location='/applications/{{ a.id }}'">
+      <td>
+        <div class="name">{{ a.applicant.name }}</div>
+        <div class="muted">{{ a.applicant.email }}</div>
+      </td>
+      <td>{{ a.job.title }}<div class="muted">{{ a.job.track }}</div></td>
+      <td><span class="stage-pill stage-{{ a.current_stage.name|lower|replace(' ', '-') }}">{{ a.current_stage.name }}</span></td>
+      <td>
+        {% for t in a.tags %}<span class="tag-pill" style="background:{{ t.color }}22;border-color:{{ t.color }}">{{ t.name }}</span>{% endfor %}
+      </td>
+      <td class="muted">{{ a.applied_at.strftime("%d %b %Y") }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="empty">No applications match these filters.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}
