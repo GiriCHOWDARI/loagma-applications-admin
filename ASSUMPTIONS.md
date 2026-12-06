@@ -73,6 +73,17 @@ pick an interpretation. Grouped by area, roughly in the order I hit them.
   name/email search covers the obvious "find this person" use case without
   needing a search index for a small applicant table.
 
+## Bug found while recording the demo
+
+- **Clearing one filter while using another threw a 422.** The filter form
+  submits `job_id`, `stage_id`, and `tag_id` together from one `<form>`, so
+  an unselected `<select>` sends `job_id=` (empty string) rather than
+  omitting the param. Declaring those params as `int | None` made FastAPI
+  reject the empty string instead of treating it as "no filter" — so
+  searching by name alone, or clearing one dropdown while another still had
+  a value, 500'd. Fixed by accepting them as strings and coercing `""` to
+  `None` before querying (see `_parse_id` in `app/main.py`).
+
 ## Admin identity
 
 - **Single hardcoded admin** ("Hiring Team"), shown in the top bar and

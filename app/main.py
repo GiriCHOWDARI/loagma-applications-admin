@@ -26,15 +26,34 @@ CURRENT_ADMIN = "Hiring Team"
 # ---------------------------------------------------------------- dashboard
 
 
+def _parse_id(raw: str | None) -> int | None:
+    """Coerce a query param to int, treating "" (an unselected <select>) as None.
+
+    FastAPI/Pydantic parse ?job_id= as an *empty string*, not a missing
+    param, so declaring these as `int | None` rejects that with a 422 the
+    moment any filter is cleared back to "All ...". Every filter is
+    submitted together from one <form>, so this hits as soon as one
+    dropdown is reset while another still has a value, or while the
+    search box is used on its own.
+    """
+    if raw is None or raw == "":
+        return None
+    return int(raw)
+
+
 @app.get("/")
 def dashboard(
     request: Request,
     db: Session = Depends(get_db),
-    job_id: int | None = None,
-    stage_id: int | None = None,
-    tag_id: int | None = None,
+    job_id: str | None = None,
+    stage_id: str | None = None,
+    tag_id: str | None = None,
     q: str | None = None,
 ):
+    job_id = _parse_id(job_id)
+    stage_id = _parse_id(stage_id)
+    tag_id = _parse_id(tag_id)
+
     query = select(models.Application)
 
     if job_id:
